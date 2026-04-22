@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المركز الذكي لروابط — فيديو تعريفي</title>
+<meta name="viewport" content="width=1280,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+@font-face {
+  font-family: 'Elm Light';
+  src: url('fonts/ElmLight.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root{
+  --bg-1:#0A1340;
+  --bg-2:#140A3A;
+  --blue-900:#1E3A8A;
+  --blue-700:#2563EB;
+  --blue-500:#3B82F6;
+  --blue-400:#60A5FA;
+  --purple-700:#6D28D9;
+  --purple-600:#7C3AED;
+  --purple-500:#A855F7;
+  --purple-400:#C084FC;
+  --orange-600:#EA580C;
+  --orange-500:#F97316;
+  --orange-400:#FB923C;
+  --orange-300:#FDBA74;
+  --white:#FFFFFF;
+  --gray-300:#CBD5E1;
+  --gray-400:#94A3B8;
+  --gray-500:#64748B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;font-family:'Elm','Tahoma',Arial,sans-serif;overflow:hidden;color:var(--white)}
+body{display:flex;align-items:center;justify-content:center}
+
+.stage{
+  position:relative;
+  width:min(100vw, calc(100vh * 16 / 9));
+  height:min(100vh, calc(100vw * 9 / 16));
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124,58,237,.28) 0%, transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(249,115,22,.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(59,130,246,.14) 0%, transparent 60%),
+    linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,.6);
+}
+.stage::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:44px 44px;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%);
+}
+
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease;display:flex;align-items:center;justify-content:center;padding:2% 4%}
+.scene.active{opacity:1;visibility:visible}
+
+h1,h2,h3{font-weight:900;letter-spacing:-.5px}
+#s2 .s2-title .eyebrow{display:none}
+#s3 .col-text .eyebrow{display:none}
+#s4 .col-text .eyebrow{display:none}
+#s5 .me-title .eyebrow{display:none}
+#s6 .eyebrow{display:none}
+#s7 .eyebrow{display:none}
+#s8 .eyebrow{display:none}
+
+/* ===== Scene 1: Title ===== */
+#s1 .inner{text-align:center;max-width:90%}
+#s1 .brand-mark{width:130px;height:130px;margin:0 auto 30px;opacity:0;transform:scale(.5);animation:popIn 1s .3s forwards cubic-bezier(.2,.9,.3,1.2)}
+#s1 .brand-mark svg{width:100%;height:100%}
+#s1 .brand-mark .ring{transform-origin:center;animation:spin 22s linear infinite}
+#s1 h1{font-size:80px;color:var(--white);line-height:1.08;margin-bottom:16px;opacity:0;transform:translateY(22px);animation:riseIn 1s 1.0s forwards ease-out}
+#s1 h1 .accent{background:linear-gradient(120deg,var(--orange-400) 0%, var(--purple-400) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s1 .sub{font-size:22px;color:var(--blue-400);font-weight:600;opacity:0;transform:translateY(14px);animation:riseIn 1s 1.5s forwards ease-out;max-width:900px;margin:0 auto;line-height:1.5}
+#s1 .v2030{margin-top:34px;font-size:12px;color:var(--gray-500);letter-spacing:4px;opacity:0;animation:fadeIn 1s 2.0s forwards}
+
+/* ===== Scene 2: Ecosystem ===== */
+#s2{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#s2 .s2-wrap{position:relative;width:580px;height:580px;margin:0 auto}
+#s2 .s2-title{position:absolute;top:-110px;left:0;right:0;text-align:center;z-index:5}
+#s2 .s2-title h2{font-size:32px;color:var(--white)}
+#s2 .s2-title p{font-size:13px}
+#s2 .s2-title .eyebrow{opacity:0;animation:fadeIn .6s .2s forwards}
+#s2 .s2-title h2{font-size:34px;color:var(--white);opacity:0;transform:translateY(12px);animation:riseIn .7s .4s forwards ease-out}
+#s2 .s2-title p{font-size:14px;color:var(--gray-400);margin-top:4px;opacity:0;animation:fadeIn .6s .8s forwards}
+#s2 .hub{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--blue-500) 0%, var(--blue-900) 55%, var(--purple-700) 100%);
+  border:2px solid var(--orange-500);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px;
+  box-shadow:0 0 70px rgba(59,130,246,.55),0 0 36px rgba(124,58,237,.45);
+  opacity:0;
+  animation:popInHub .8s 1.0s forwards cubic-bezier(.2,.9,.3,1.2), pulse 3s 2s infinite;
+  z-index:3;
+}
+#s2 .hub .hub-en{
+  font-size:28px;font-weight:900;letter-spacing:5px;line-height:1;
+  background:linear-gradient(120deg,var(--orange-400),var(--purple-400));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#s2 .hub .hub-ar{
+  font-size:12px;font-weight:700;color:var(--blue-400);margin-top:6px;letter-spacing:1px;
+}
+#s2 .hub::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(251,146,60,.35);animation:spin 24s linear infinite}
+#s2 .node{position:absolute;width:104px;height:104px;background:rgba(255,255,255,.05);border:1px solid rgba(168,85,247,.18);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;backdrop-filter:blur(4px)}
+#s2 .node svg{width:32px;height:32px;margin-bottom:5px}
+#s2 .node .lbl{font-size:11.5px;font-weight:700;color:var(--white)}
+#s2 .node.highlight{background:linear-gradient(135deg,var(--orange-500) 0%, var(--orange-600) 100%);border-color:var(--orange-400);box-shadow:0 10px 28px rgba(249,115,22,.4)}
+#s2 .node.highlight .lbl{color:var(--white)}
+#s2 .line{position:absolute;left:50%;top:50%;transform-origin:0 50%;height:1.5px;background:linear-gradient(to right,rgba(251,146,60,.55),rgba(251,146,60,0));opacity:0}
+
+/* Circle layout: 9 nodes around the hub */
+.n1{left:50%;top:50%;--a:-90deg;--r:200px}
+.n2{left:50%;top:50%;--a:-50deg;--r:200px}
+.n3{left:50%;top:50%;--a:-10deg;--r:200px}
+.n4{left:50%;top:50%;--a:30deg;--r:200px}
+.n5{left:50%;top:50%;--a:70deg;--r:200px}
+.n6{left:50%;top:50%;--a:110deg;--r:200px}
+.n7{left:50%;top:50%;--a:150deg;--r:200px}
+.n8{left:50%;top:50%;--a:190deg;--r:200px}
+.n9{left:50%;top:50%;--a:230deg;--r:200px}
+.node{--cx:calc(cos(var(--a)) * var(--r));--cy:calc(sin(var(--a)) * var(--r));margin-left:calc(var(--cx) - 45px);margin-top:calc(var(--cy) - 45px)}
+.node{--cx:calc(cos(var(--a)) * var(--r));--cy:calc(sin(var(--a)) * var(--r));margin-left:calc(var(--cx) - 52px);margin-top:calc(var(--cy) - 52px)}
+
+/* ===== Scene 3 / 4: two-column layouts ===== */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;width:92%;max-width:1150px;align-items:center}
+.col-text .eyebrow{opacity:0;animation:fadeIn .5s .2s forwards}
+.col-text h2{font-size:44px;color:var(--white);line-height:1.15;margin-bottom:16px;opacity:0;transform:translateY(14px);animation:riseIn .7s .4s forwards ease-out}
+.col-text h2 .accent{color:var(--orange-400)}
+.col-text p{font-size:17px;color:var(--gray-300);line-height:1.7;opacity:0;animation:fadeIn .6s .8s forwards}
+
+.data-card{background:rgba(255,255,255,.04);border:1px solid rgba(168,85,247,.22);border-radius:20px;padding:26px;position:relative;opacity:0;transform:translateY(16px);backdrop-filter:blur(6px);animation:riseIn .7s .5s forwards ease-out}
+.data-card::before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--orange-500),var(--purple-500));border-radius:0 20px 20px 0}
+.data-card.demand::before{background:linear-gradient(to bottom,var(--purple-500),var(--blue-500))}
+.data-card.demand{border-color:rgba(59,130,246,.25)}
+
+.pc-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.pc-logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.pc-logo.supply{background:linear-gradient(135deg,var(--purple-600),var(--blue-700))}
+.pc-logo.demand{background:linear-gradient(135deg,var(--orange-500),var(--orange-600))}
+.pc-header .t1{font-size:17px;font-weight:800;color:var(--white)}
+.pc-header .t2{font-size:12px;color:var(--gray-400);margin-top:2px}
+
+.pc-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.07);opacity:0;transform:translateY(8px)}
+.pc-row:last-child{border-bottom:none}
+.pc-row .k{font-size:13px;color:var(--gray-400)}
+.pc-row .v{font-size:14px;font-weight:700;color:var(--white)}
+.pc-row .v.orange{color:var(--orange-400)}
+.pc-row .v.purple{color:var(--purple-400)}
+.pc-row .v.blue{color:var(--blue-400)}
+
+.tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;margin-right:4px}
+.tag.p{background:rgba(168,85,247,.18);color:var(--purple-400)}
+.tag.o{background:rgba(251,146,60,.18);color:var(--orange-400)}
+.tag.b{background:rgba(96,165,250,.18);color:var(--blue-400)}
+
+/* ===== Scene 5: Matching Engine (HERO) ===== */
+#s5 .me-wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s5 .me-title{text-align:center;margin-bottom:6px;opacity:0;animation:fadeIn .6s .1s forwards}
+#s5 .me-title h2{font-size:28px;color:var(--white);margin-top:4px;opacity:.85}
+#s5 .me-title h2 .accent{background:linear-gradient(120deg,var(--orange-400),var(--purple-400));-webkit-background-clip:text;background-clip:text;color:transparent}
+#s5 .me-title .ai-tag{
+  display:inline-block;margin-top:2px;
+  font-size:56px;font-weight:900;letter-spacing:8px;line-height:1.1;
+  background:linear-gradient(120deg,var(--orange-400) 0%, var(--purple-400) 50%, var(--blue-400) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;transform:translateY(10px);
+  animation:riseIn .8s .5s forwards ease-out;
+  filter:drop-shadow(0 4px 12px rgba(168,85,247,.3));
+}
+
+#s5 .engine{position:relative;width:1040px;height:440px;margin-top:12px}
+
+.demand-stream{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:180px}
+.supply-stream{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:180px}
+.demand-stream .ds-lbl,.supply-stream .ds-lbl{text-align:center;font-size:12px;margin-bottom:10px;font-weight:800;letter-spacing:1px;opacity:0;animation:fadeIn .6s .7s forwards}
+.demand-stream .ds-lbl{color:var(--orange-400)}
+.supply-stream .ds-lbl{color:var(--purple-400)}
+.demand-chip,.supply-chip{border-radius:10px;padding:9px 11px;font-size:11px;color:var(--white);margin-bottom:8px;opacity:0;text-align:right;font-weight:600;line-height:1.4}
+.demand-chip{background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.35)}
+.supply-chip{background:rgba(124,58,237,.14);border:1px solid rgba(168,85,247,.35)}
+.chip-sub{display:block;font-size:10px;color:var(--gray-400);font-weight:500;margin-top:2px}
+
+.engine-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:540px;height:380px}
+.filter-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(251,146,60,.35);opacity:0}
+.ring-lbl{position:absolute;font-size:10px;font-weight:700;color:var(--orange-300);background:rgba(10,19,64,.9);padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;border:1px solid rgba(251,146,60,.3)}
+
+.engine-brain{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--orange-400) 0%, var(--purple-600) 60%, var(--purple-700) 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 50px rgba(168,85,247,.5), 0 0 24px rgba(249,115,22,.4);
+  opacity:0;
+}
+.engine-brain svg{width:60px;height:60px}
+.engine-brain::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--orange-400);opacity:0}
+
+.particle{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;box-shadow:0 0 10px currentColor}
+
+.match-line{position:absolute;left:50%;top:50%;height:2px;width:0;transform-origin:0 50%;background:linear-gradient(to right,var(--orange-400),transparent);box-shadow:0 0 12px var(--orange-400);opacity:0}
+
+.match-result{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);
+  background:linear-gradient(135deg,var(--orange-500) 0%, var(--orange-600) 100%);
+  color:var(--white);
+  padding:20px 32px;border-radius:16px;text-align:center;
+  box-shadow:0 24px 56px rgba(249,115,22,.5);
+  opacity:0;z-index:10;min-width:300px;
+}
+.match-result .mr-pct{font-size:58px;font-weight:900;line-height:1;margin-bottom:6px}
+.match-result .mr-txt{font-size:14px;font-weight:800}
+.match-result .mr-dash{height:1px;background:rgba(255,255,255,.35);margin:10px 0}
+.match-result .mr-detail{font-size:11px;opacity:.9;line-height:1.5}
+
+/* ===== Scene 6: Growth support ===== */
+#s6 .g6-wrap{text-align:center;max-width:1050px;width:100%}
+#s6 .eyebrow{opacity:0;animation:fadeIn .5s .2s forwards}
+#s6 h2{font-size:40px;color:var(--white);margin-bottom:36px;opacity:0;transform:translateY(12px);animation:riseIn .6s .4s forwards ease-out}
+.grow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grow-card{background:rgba(255,255,255,.04);border:1px solid rgba(168,85,247,.18);border-radius:16px;padding:22px 16px;text-align:center;opacity:0;transform:translateY(20px);backdrop-filter:blur(6px)}
+.grow-card .gc-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.grow-card:nth-child(1) .gc-icon{background:linear-gradient(135deg,var(--blue-500),var(--blue-900))}
+.grow-card:nth-child(2) .gc-icon{background:linear-gradient(135deg,var(--purple-500),var(--purple-700))}
+.grow-card:nth-child(3) .gc-icon{background:linear-gradient(135deg,var(--purple-600),var(--blue-700))}
+.grow-card:nth-child(4) .gc-icon{background:linear-gradient(135deg,var(--orange-500),var(--orange-600))}
+.grow-card .gc-t{font-size:16px;font-weight:800;color:var(--white);margin-bottom:6px}
+.grow-card .gc-d{font-size:12px;color:var(--gray-400);line-height:1.55}
+
+/* ===== Scene 7: Global Markets ===== */
+#s7 .g7-wrap{text-align:center;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s7 .eyebrow{opacity:0;animation:fadeIn .5s .2s forwards}
+#s7 h2{font-size:40px;color:var(--white);opacity:0;animation:riseIn .6s .4s forwards}
+#s7 h2 .accent{color:var(--orange-400)}
+#s7 .globe-wrap{position:relative;width:700px;height:380px;margin-top:6px}
+
+/* ===== Scene 8: Impact ===== */
+#s8 .i8{text-align:center;max-width:1050px;width:100%}
+#s8 .eyebrow{opacity:0;animation:fadeIn .5s .2s forwards}
+#s8 h2{font-size:40px;color:var(--white);margin-bottom:34px;opacity:0;transform:translateY(10px);animation:riseIn .6s .4s forwards}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:34px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(251,146,60,.22);border-radius:18px;padding:28px 18px;opacity:0;transform:scale(.85);backdrop-filter:blur(6px)}
+.stat .s-num{font-size:58px;font-weight:900;line-height:1;background:linear-gradient(120deg,var(--orange-400),var(--purple-400));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .s-unit{display:inline-block;font-size:26px;font-weight:800;color:var(--orange-400);margin-right:8px;vertical-align:baseline;-webkit-text-fill-color:var(--orange-400)}
+.stat .s-lbl{font-size:14px;color:var(--white);margin-top:10px;font-weight:700}
+.stat .s-sub{font-size:11px;color:var(--gray-400);margin-top:4px}
+.closing{font-size:24px;color:var(--blue-400);font-weight:700;opacity:0}
+
+/* ===== Controls ===== */
+.controls{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(10,19,64,.85);padding:7px 14px;border-radius:999px;border:1px solid rgba(168,85,247,.3);z-index:100;backdrop-filter:blur(8px);opacity:.25;transition:opacity .3s}
+.controls:hover,.stage:hover .controls{opacity:1}
+.btn{background:none;border:none;color:var(--white);cursor:pointer;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.btn:hover{background:rgba(251,146,60,.2)}
+.btn svg{width:16px;height:16px;fill:var(--white)}
+.progress{width:220px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;position:relative}
+.progress-fill{height:100%;width:0;background:linear-gradient(to right,var(--orange-500),var(--purple-500));transition:width .3s linear}
+.scene-counter{font-size:11px;color:var(--gray-400);font-weight:700;min-width:40px;text-align:center}
+
+/* ===== Keyframes ===== */
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.4)}65%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popInHub{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes popInNode{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes scaleIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 60px rgba(59,130,246,.45),0 0 30px rgba(124,58,237,.35),0 0 0 0 rgba(251,146,60,.3)}50%{box-shadow:0 0 60px rgba(59,130,246,.45),0 0 30px rgba(124,58,237,.35),0 0 0 22px rgba(251,146,60,0)}}
+@keyframes pulseRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes lineDraw{from{opacity:0;width:0}to{opacity:.55;width:var(--len,240px)}}
+@keyframes brainPulse{0%,100%{box-shadow:0 0 50px rgba(168,85,247,.5), 0 0 24px rgba(249,115,22,.4)}50%{box-shadow:0 0 70px rgba(168,85,247,.8), 0 0 36px rgba(249,115,22,.6)}}
+@keyframes matchDraw{from{opacity:0;width:0}to{opacity:1;width:210px}}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes pulseHub{0%,100%{filter:drop-shadow(0 0 4px var(--orange-400))}50%{filter:drop-shadow(0 0 14px var(--orange-400))}}
+
+/* ===== Scene-specific animation triggers ===== */
+#s2.active .line{animation:lineDraw .6s forwards}
+#s2.active .line.l1{animation-delay:1.5s}
+#s2.active .line.l2{animation-delay:1.65s}
+#s2.active .line.l3{animation-delay:1.8s}
+#s2.active .line.l4{animation-delay:1.95s}
+#s2.active .line.l5{animation-delay:2.1s}
+#s2.active .line.l6{animation-delay:2.25s}
+#s2.active .line.l7{animation-delay:2.4s}
+#s2.active .line.l8{animation-delay:2.55s}
+#s2.active .line.l9{animation-delay:2.7s}
+
+#s2.active .node{animation:popInNode .5s forwards}
+#s2.active .n1{animation-delay:1.6s}
+#s2.active .n2{animation-delay:1.75s}
+#s2.active .n3{animation-delay:1.9s}
+#s2.active .n4{animation-delay:2.05s}
+#s2.active .n5{animation-delay:2.2s}
+#s2.active .n6{animation-delay:2.35s}
+#s2.active .n7{animation-delay:2.5s}
+#s2.active .n8{animation-delay:2.65s}
+#s2.active .n9{animation-delay:2.8s}
+
+#s3.active .pc-row:nth-child(2){animation:riseIn .5s 1.0s forwards}
+#s3.active .pc-row:nth-child(3){animation:riseIn .5s 1.25s forwards}
+#s3.active .pc-row:nth-child(4){animation:riseIn .5s 1.5s forwards}
+#s3.active .pc-row:nth-child(5){animation:riseIn .5s 1.75s forwards}
+#s3.active .pc-row:nth-child(6){animation:riseIn .5s 2.0s forwards}
+
+#s4.active .pc-row:nth-child(2){animation:riseIn .5s 1.0s forwards}
+#s4.active .pc-row:nth-child(3){animation:riseIn .5s 1.25s forwards}
+#s4.active .pc-row:nth-child(4){animation:riseIn .5s 1.5s forwards}
+#s4.active .pc-row:nth-child(5){animation:riseIn .5s 1.75s forwards}
+#s4.active .pc-row:nth-child(6){animation:riseIn .5s 2.0s forwards}
+
+#s5.active .engine-brain{animation:fadeIn .6s .3s forwards, brainPulse 2.4s 1s infinite}
+#s5.active .filter-ring.r1{animation:fadeIn .5s 1.2s forwards}
+#s5.active .filter-ring.r2{animation:fadeIn .5s 1.6s forwards}
+#s5.active .filter-ring.r3{animation:fadeIn .5s 2.0s forwards}
+#s5.active .ring-lbl.r1l{animation:fadeIn .5s 1.3s forwards}
+#s5.active .ring-lbl.r2l{animation:fadeIn .5s 1.7s forwards}
+#s5.active .ring-lbl.r3l{animation:fadeIn .5s 2.1s forwards}
+#s5.active .demand-chip{animation:fadeIn .4s forwards}
+#s5.active .supply-chip{animation:fadeIn .4s forwards}
+#s5.active .demand-chip:nth-of-type(2){animation-delay:1.4s}
+#s5.active .demand-chip:nth-of-type(3){animation-delay:1.65s}
+#s5.active .demand-chip:nth-of-type(4){animation-delay:1.9s}
+#s5.active .demand-chip:nth-of-type(5){animation-delay:2.15s}
+#s5.active .supply-chip:nth-of-type(2){animation-delay:1.5s}
+#s5.active .supply-chip:nth-of-type(3){animation-delay:1.75s}
+#s5.active .supply-chip:nth-of-type(4){animation-delay:2.0s}
+#s5.active .engine-brain::after{animation:pulseRing 1.6s 3s 3}
+#s5.active .match-line{animation:matchDraw .7s 7.5s forwards}
+#s5.active .match-result{animation:scaleIn .8s 8.0s forwards}
+
+#s6.active .grow-card{animation:riseIn .6s forwards}
+#s6.active .grow-card:nth-child(1){animation-delay:.7s}
+#s6.active .grow-card:nth-child(2){animation-delay:.95s}
+#s6.active .grow-card:nth-child(3){animation-delay:1.2s}
+#s6.active .grow-card:nth-child(4){animation-delay:1.45s}
+
+#s7.active .hub-ksa{animation:popIn .6s .5s forwards, pulseHub 2.2s 1.2s infinite}
+#s7.active .flight-path{stroke-dasharray:420;stroke-dashoffset:420;animation:drawPath 1.8s forwards}
+#s7.active .flight-path.f1{animation-delay:1.3s}
+#s7.active .flight-path.f2{animation-delay:1.9s}
+#s7.active .flight-path.f3{animation-delay:2.5s}
+#s7.active .flight-path.f4{animation-delay:3.1s}
+#s7.active .market-pin{animation:popIn .4s forwards}
+#s7.active .market-pin.p1{animation-delay:2.3s}
+#s7.active .market-pin.p2{animation-delay:2.9s}
+#s7.active .market-pin.p3{animation-delay:3.5s}
+#s7.active .market-pin.p4{animation-delay:4.1s}
+
+#s8.active .stat{animation:popIn .6s forwards}
+#s8.active .stat:nth-child(1){animation-delay:.7s}
+#s8.active .stat:nth-child(2){animation-delay:.95s}
+#s8.active .stat:nth-child(3){animation-delay:1.2s}
+#s8.active .closing{animation:fadeIn .8s 1.9s forwards}
+
+/* ===== Scene 9: Closing ===== */
+#s9 .closing-wrap{text-align:center;opacity:0;animation:fadeIn .6s .2s forwards}
+#s9 .elm-logo-img{filter:drop-shadow(0 4px 12px rgba(255,255,255,.2))}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- ===== Scene 1: Title ===== -->
+  <section class="scene" id="s1">
+    <div class="inner">
+      <div class="brand-mark">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FB923C"/>
+              <stop offset="1" stop-color="#A855F7"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3B82F6"/>
+              <stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+          <g class="ring">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="url(#g1)" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="url(#g2)" stroke-width="1" opacity=".6"/>
+          </g>
+          <circle cx="60" cy="60" r="34" fill="url(#g2)"/>
+          <g transform="translate(60 60)" fill="#fff">
+            <circle cx="-14" cy="-8" r="4"/>
+            <circle cx="14" cy="-8" r="4"/>
+            <circle cx="0" cy="12" r="4"/>
+            <circle cx="0" cy="0" r="6" fill="#FB923C"/>
+            <line x1="-14" y1="-8" x2="0" y2="0" stroke="#fff" stroke-width="1.5"/>
+            <line x1="14" y1="-8" x2="0" y2="0" stroke="#fff" stroke-width="1.5"/>
+            <line x1="0" y1="12" x2="0" y2="0" stroke="#fff" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <h1>المركز الذكي <span class="accent">لروابط</span></h1>
+      <div class="sub">منصة ذكية تربط المصانع السعودية بالمشاريع الاستراتيجية الكبرى والأسواق العالمية</div>
+      <div class="v2030">مواءمة مع رؤية المملكة 2030</div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 2: Ecosystem ===== -->
+  <section class="scene" id="s2">
+    <div class="s2-wrap">
+      <div class="s2-title">
+        <div class="eyebrow">المشهد ٢ · المنظومة</div>
+        <h2>منظومة متكاملة من تسعة أطراف</h2>
+        <p>المركز الذكي هو نقطة الالتقاء بين كل أصحاب المصلحة في القطاع الصناعي</p>
+      </div>
+
+      <div class="line l1" style="--len:240px;transform:rotate(-90deg)"></div>
+      <div class="line l2" style="--len:240px;transform:rotate(-50deg)"></div>
+      <div class="line l3" style="--len:240px;transform:rotate(-10deg)"></div>
+      <div class="line l4" style="--len:240px;transform:rotate(30deg)"></div>
+      <div class="line l5" style="--len:240px;transform:rotate(70deg)"></div>
+      <div class="line l6" style="--len:240px;transform:rotate(110deg)"></div>
+      <div class="line l7" style="--len:240px;transform:rotate(150deg)"></div>
+      <div class="line l8" style="--len:240px;transform:rotate(190deg)"></div>
+      <div class="line l9" style="--len:240px;transform:rotate(230deg)"></div>
+
+      <div class="hub">
+        <div class="hub-en">HUB</div>
+        <div class="hub-ar">المركز الذكي</div>
+      </div>
+
+      <div class="node n1">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M2 20h20v2H2zm2-8h2v6H4zm4-4h2v10H8zm4-4h2v14h-2zm4 2h2v12h-2zm4-5h2v17h-2z"/></svg>
+        <div class="lbl">المصانع</div>
+      </div>
+      <div class="node n2">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg>
+        <div class="lbl">جهات الطلب</div>
+      </div>
+      <div class="node n3">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M3 18h18v2H3zm16-4v-3h-2v3h-2v-3h-2v3h-2v-3H9v3H7v-3H5v3H3v2h18v-2h-2zM7 8h10v2H7zm-4-6h18v4H3z"/></svg>
+        <div class="lbl">المستثمرون</div>
+      </div>
+      <div class="node n4">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M19 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 5h3v3H8V5zm0 5h3v3H8v-3zm5 8h-5v-3h5v3zm3 0h-3v-3h3v3zm0-5h-3v-3h3v3zm0-5h-3V5h3v3z"/></svg>
+        <div class="lbl">القطاع الخاص</div>
+      </div>
+      <div class="node n5">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-1 14l-4-4 1.4-1.4L11 12.2l4.6-4.6L17 9l-6 6z"/></svg>
+        <div class="lbl">الجهات الداعمة</div>
+      </div>
+      <div class="node n6">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M12 2a5 5 0 0 1 5 5v3a5 5 0 1 1-10 0V7a5 5 0 0 1 5-5zm-7 18c0-3 4-5 7-5s7 2 7 5v2H5v-2z"/></svg>
+        <div class="lbl">الخبراء الصناعيون</div>
+      </div>
+      <div class="node n7">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M6.5 10h-2v7h2v-7zm6 0h-2v7h2v-7zm8.5 9H2v2h19v-2zm-2.5-9h-2v7h2v-7zm-6-8L2 6v2h19V6l-9.5-4z"/></svg>
+        <div class="lbl">البنوك والتأمين</div>
+      </div>
+      <div class="node n8">
+        <svg viewBox="0 0 24 24"><path fill="#60A5FA" d="M7 2v2h1v2H6c-1.1 0-2 .9-2 2v10c0 2.21 1.79 4 4 4h8c2.21 0 4-1.79 4-4V8c0-1.1-.9-2-2-2h-2V4h1V2H7zm3 2h4v2h-4V4zm-4 4h12v10c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2V8zm3 3v5h2v-5H9zm4 0v5h2v-5h-2z"/></svg>
+        <div class="lbl">الباحثون</div>
+      </div>
+      <div class="node n9 highlight">
+        <svg viewBox="0 0 24 24"><path fill="#FFFFFF" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.82 5.55 8.36 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+        <div class="lbl">وكلاء الدول</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 3: Supply (Factory) ===== -->
+  <section class="scene" id="s3">
+    <div class="two-col">
+      <div class="col-text">
+        <span class="eyebrow">المشهد ٣ · جانب العرض</span>
+        <h2>المصنع يبني <span class="accent">ملفه الذكي</span></h2>
+        <p>يسجّل المصنع قدراته الإنتاجية وشهاداته ومنتجاته في ملف موحّد وموثوق يشكّل بصمته الرقمية داخل المركز.</p>
+      </div>
+      <div class="data-card">
+        <div class="pc-header">
+          <div class="pc-logo supply">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M2 20h20v2H2zm2-8h2v6H4zm4-4h2v10H8zm4-4h2v14h-2zm4 2h2v12h-2zm4-5h2v17h-2z"/></svg>
+          </div>
+          <div>
+            <div class="t1">مجمع نجد للمعادن المتقدمة</div>
+            <div class="t2">مصنع #MFG-00428 · منطقة الرياض</div>
+          </div>
+        </div>
+        <div class="pc-row"><span class="k">القطاع</span><span class="v">معادن وسبائك متقدمة</span></div>
+        <div class="pc-row"><span class="k">الطاقة الإنتاجية</span><span class="v">48 <span style="color:var(--orange-400);font-weight:800">ألف</span> طن/سنة</span></div>
+        <div class="pc-row"><span class="k">الشهادات</span><span class="v orange">ISO 9001 · SASO · IKTVA</span></div>
+        <div class="pc-row"><span class="k">المحتوى المحلي</span><span class="v orange">68%</span></div>
+        <div class="pc-row"><span class="k">التصنيف</span><span class="v blue">★★★★ موثوق</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 4: Demand (Strategic Project) ===== -->
+  <section class="scene" id="s4">
+    <div class="two-col" style="direction:ltr">
+      <div class="data-card demand" style="direction:rtl">
+        <div class="pc-header">
+          <div class="pc-logo demand">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg>
+          </div>
+          <div>
+            <div class="t1">مشروع نيوم — ذا لاين</div>
+            <div class="t2">طلب #RFQ-N-2027-0931 · مشروع استراتيجي</div>
+          </div>
+        </div>
+        <div class="pc-row"><span class="k">المنتج المطلوب</span><span class="v">ألواح ألمنيوم هيكلية</span></div>
+        <div class="pc-row"><span class="k">الكمية</span><span class="v">12 <span style="color:var(--orange-400);font-weight:800">ألف</span> طن</span></div>
+        <div class="pc-row"><span class="k">المواصفات</span><span class="v orange">EN-AW 6061 T6</span></div>
+        <div class="pc-row"><span class="k">موعد التسليم</span><span class="v">Q3 2027</span></div>
+        <div class="pc-row"><span class="k">المتطلبات</span><span class="v"><span class="tag o">IKTVA</span><span class="tag p">ISO</span><span class="tag b">LEED</span></span></div>
+      </div>
+      <div class="col-text" style="direction:rtl;text-align:right">
+        <span class="eyebrow">المشهد ٤ · جانب الطلب</span>
+        <h2>المشاريع الاستراتيجية ترفع <span class="accent">احتياجاتها</span></h2>
+        <p>المشاريع الكبرى في المملكة — نيوم، القدية، البحر الأحمر، روشن، الدرعية — ترفع طلباتها بمواصفات دقيقة لضمان أفضل المطابقات.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 5: Matching Engine (HERO) ===== -->
+  <section class="scene" id="s5">
+    <div class="me-wrap">
+      <div class="me-title">
+        <div class="eyebrow">المشهد ٥ · القلب النابض للمركز</div>
+        <h2>محرك <span class="accent">المطابقة الذكي</span></h2>
+        <div class="ai-tag">AI&nbsp;&nbsp;MATCHING</div>
+      </div>
+
+      <div class="engine">
+        <div class="demand-stream">
+          <div class="ds-lbl">الطلبات الاستراتيجية</div>
+          <div class="demand-chip">نيوم · ذا لاين<span class="chip-sub">ألمنيوم هيكلي</span></div>
+          <div class="demand-chip">القدية<span class="chip-sub">مكونات هندسية</span></div>
+          <div class="demand-chip">البحر الأحمر<span class="chip-sub">مواد عزل متقدمة</span></div>
+          <div class="demand-chip">روشن<span class="chip-sub">معادن إنشائية</span></div>
+        </div>
+
+        <div class="supply-stream">
+          <div class="ds-lbl">المصانع المسجّلة</div>
+          <div class="supply-chip">مجمع نجد<span class="chip-sub">معادن متقدمة</span></div>
+          <div class="supply-chip">مصنع جدة<span class="chip-sub">بلاستيك هندسي</span></div>
+          <div class="supply-chip">مصنع الدمام<span class="chip-sub">كابلات وأسلاك</span></div>
+          <div class="supply-chip">مجمع الشرقية<span class="chip-sub">صلب وسبائك</span></div>
+        </div>
+
+        <div class="engine-core">
+          <div class="filter-ring r1" style="width:340px;height:340px"></div>
+          <div class="filter-ring r2" style="width:250px;height:250px"></div>
+          <div class="filter-ring r3" style="width:165px;height:165px"></div>
+
+          <div class="ring-lbl r1l" style="left:50%;top:calc(50% - 170px);transform:translateX(-50%)">القدرات الإنتاجية</div>
+          <div class="ring-lbl r2l" style="left:50%;top:calc(50% - 125px);transform:translateX(-50%)">المواصفات والجودة</div>
+          <div class="ring-lbl r3l" style="left:50%;top:calc(50% - 82px);transform:translateX(-50%)">السعة والتوقيت</div>
+
+          <div class="engine-brain">
+            <svg viewBox="0 0 24 24">
+              <path fill="#fff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+          </div>
+
+          <div class="match-line" style="transform:rotate(0deg)"></div>
+          <div class="match-result">
+            <div class="mr-pct">97%</div>
+            <div class="mr-txt">مطابقة مثالية</div>
+            <div class="mr-dash"></div>
+            <div class="mr-detail">مجمع نجد ← مشروع نيوم (ذا لاين)<br>#RFQ-N-2027-0931</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 6: Growth Support ===== -->
+  <section class="scene" id="s6">
+    <div class="g6-wrap">
+      <div class="eyebrow">المشهد ٦ · ما بعد المطابقة</div>
+      <h2>منظومة دعم متكاملة للمصنع المطابَق</h2>
+      <div class="grow-grid">
+        <div class="grow-card">
+          <div class="gc-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a5 5 0 0 1 5 5v3a5 5 0 1 1-10 0V7a5 5 0 0 1 5-5zm-7 18c0-3 4-5 7-5s7 2 7 5v2H5v-2z"/></svg>
+          </div>
+          <div class="gc-t">خبراء صناعيون</div>
+          <div class="gc-d">استشارات فنية متخصصة لرفع الكفاءة</div>
+        </div>
+        <div class="grow-card">
+          <div class="gc-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M3 18h18v2H3zm16-4v-3h-2v3h-2v-3h-2v3h-2v-3H9v3H7v-3H5v3H3v2h18v-2h-2zM7 8h10v2H7zm-4-6h18v4H3z"/></svg>
+          </div>
+          <div class="gc-t">مستثمرون وشركاء</div>
+          <div class="gc-d">وصول لرؤوس الأموال المحلية والإقليمية</div>
+        </div>
+        <div class="grow-card">
+          <div class="gc-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M6.5 10h-2v7h2v-7zm6 0h-2v7h2v-7zm8.5 9H2v2h19v-2zm-2.5-9h-2v7h2v-7zm-6-8L2 6v2h19V6l-9.5-4z"/></svg>
+          </div>
+          <div class="gc-t">تمويل وتأمين</div>
+          <div class="gc-d">ربط بمنتجات تمويلية مخصّصة للقطاع</div>
+        </div>
+        <div class="grow-card">
+          <div class="gc-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M12 2L2 12h3v9h14v-9h3L12 2zm-2 16v-5h4v5h-4z"/></svg>
+          </div>
+          <div class="gc-t">حوافز وإعفاءات</div>
+          <div class="gc-d">تسهيلات حكومية مدروسة للصناعة</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 7: Global Expansion ===== -->
+  <section class="scene" id="s7">
+    <div class="g7-wrap">
+      <div class="eyebrow">المشهد ٧ · التوسع الإقليمي والدولي</div>
+      <h2>بوابة <span class="accent">الأسواق العالمية</span></h2>
+      <div class="globe-wrap">
+        <svg viewBox="0 0 700 380" style="width:100%;height:100%">
+          <defs>
+            <linearGradient id="mapG" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#A855F7" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#3B82F6" stop-opacity=".1"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#mapG)" stroke="rgba(168,85,247,.35)" stroke-width="1">
+            <path d="M90 150 q30-40 95-30 q45 10 65 45 q20 45 10 100 q-20 60-85 70 q-55-10-75-65 q-30-55-10-120z"/>
+            <path d="M500 130 q40-20 85 10 q30 45 20 85 q-10 55-65 75 q-50 0-75-45 q-20-65 35-125z"/>
+            <path d="M560 290 q20-5 35 10 q5 20-15 25 q-25 0-30-20z"/>
+          </g>
+          <g class="hub-ksa" style="opacity:0">
+            <circle cx="275" cy="195" r="11" fill="#F97316"/>
+            <circle cx="275" cy="195" r="20" fill="none" stroke="#F97316" stroke-width="1.2" opacity=".5"/>
+            <text x="275" y="228" fill="#FB923C" text-anchor="middle" font-size="14" font-weight="800" font-family="Cairo">المملكة</text>
+          </g>
+          <path class="flight-path f1" d="M275 195 Q320 178 355 188" fill="none" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g class="market-pin p1" style="opacity:0">
+            <circle cx="355" cy="188" r="6" fill="#A855F7"/>
+            <text x="355" y="180" fill="#fff" text-anchor="middle" font-size="11" font-weight="700" font-family="Cairo">الإمارات</text>
+          </g>
+          <path class="flight-path f2" d="M275 195 Q288 172 310 166" fill="none" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g class="market-pin p2" style="opacity:0">
+            <circle cx="310" cy="166" r="6" fill="#A855F7"/>
+            <text x="310" y="158" fill="#fff" text-anchor="middle" font-size="11" font-weight="700" font-family="Cairo">البحرين</text>
+          </g>
+          <path class="flight-path f3" d="M275 195 Q340 220 375 232" fill="none" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g class="market-pin p3" style="opacity:0">
+            <circle cx="375" cy="232" r="6" fill="#A855F7"/>
+            <text x="375" y="250" fill="#fff" text-anchor="middle" font-size="11" font-weight="700" font-family="Cairo">عُمان</text>
+          </g>
+          <path class="flight-path f4" d="M275 195 Q200 140 140 118" fill="none" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g class="market-pin p4" style="opacity:0">
+            <circle cx="140" cy="118" r="6" fill="#A855F7"/>
+            <text x="140" y="110" fill="#fff" text-anchor="middle" font-size="11" font-weight="700" font-family="Cairo">أوروبا</text>
+          </g>
+        </svg>
+      </div>
+      <p style="color:var(--blue-400);font-size:15px;margin-top:4px;opacity:0;animation:fadeIn .8s 4.6s forwards">عبر شبكة وكلاء الدول، تُفتح أمام المصنع أبواب أسواق جديدة</p>
+    </div>
+  </section>
+
+  <!-- ===== Scene 8: Impact ===== -->
+  <section class="scene" id="s8">
+    <div class="i8">
+      <div class="eyebrow">المشهد ٨ · الأثر</div>
+      <h2>قطاع صناعي أكثر ترابطًا وكفاءة</h2>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="s-num"><span data-count="22">0</span><span class="s-unit">ألف</span></div>
+          <div class="s-lbl">مصنع متوقّع</div>
+          <div class="s-sub">بحلول السنة الخامسة</div>
+        </div>
+        <div class="stat">
+          <div class="s-num"><span data-count="184">0</span><span class="s-unit">مليون</span></div>
+          <div class="s-lbl">ريال سعودي</div>
+          <div class="s-sub">إيرادات متوقعة Y5</div>
+        </div>
+        <div class="stat">
+          <div class="s-num"><span data-count="97">0</span>%</div>
+          <div class="s-lbl">دقة المطابقة</div>
+          <div class="s-sub">عبر المحرّك الذكي</div>
+        </div>
+      </div>
+      <div class="closing">يدعم النمو المحلي والتوسع العالمي · رؤية 2030</div>
+    </div>
+  </section>
+
+  <!-- ===== Scene 9: Closing with ELM Logo ===== -->
+  <section class="scene" id="s9">
+    <div class="closing-wrap">
+      <img src="https://www.elm.sa/Style%20Library/ar-sa/assets_new/images/homeNow/elmlogoWhite.svg" alt="ELM Logo" class="elm-logo-img" style="width:220px;height:auto;opacity:0;animation:popIn .8s .4s forwards cubic-bezier(.2,.9,.3,1.2)"/>
+      <h2 style="margin-top:40px;font-size:28px;color:var(--white);opacity:0;transform:translateY(14px);animation:riseIn .7s .6s forwards ease-out">شكراً لكم</h2>
+      <p style="font-size:16px;color:var(--blue-400);margin-top:16px;opacity:0;animation:fadeIn .6s 1.0s forwards">المركز الذكي لروابط — تحقيق رؤية المملكة 2030</p>
+    </div>
+  </section>
+    <button class="btn" id="btnPrev" title="السابق"><svg viewBox="0 0 24 24"><path d="M15.5 19l-7-7 7-7z"/></svg></button>
+    <button class="btn" id="btnPlay" title="تشغيل/إيقاف"><svg viewBox="0 0 24 24" id="iconPlay"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+    <button class="btn" id="btnNext" title="التالي"><svg viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7z"/></svg></button>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="scene-counter" id="counter">١/٨</div>
+    <button class="btn" id="btnRestart" title="إعادة"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
+  </div>
+</div>
+
+<script>
+const SCENES = [
+  { id:'s1', dur: 5 },
+  { id:'s2', dur: 8 },
+  { id:'s3', dur: 7 },
+  { id:'s4', dur: 7 },
+  { id:'s5', dur: 14 },
+  { id:'s6', dur: 6 },
+  { id:'s7', dur: 7 },
+  { id:'s8', dur: 7 },
+  { id:'s9', dur: 5 }
+];
+const state = { idx:0, playing:true, startedAt:0, elapsedInScene:0, particlesTimer:null };
+const progressFill = document.getElementById('progressFill');
+const counterEl = document.getElementById('counter');
+const iconPlay = document.getElementById('iconPlay');
+
+function arabicNum(n){ return String(n); }
+function activate(i){
+  if(i<0) i=0; if(i>=SCENES.length) i=SCENES.length-1;
+  state.idx = i;
+  state.startedAt = performance.now();
+  state.elapsedInScene = 0;
+  SCENES.forEach(s=>document.getElementById(s.id).classList.remove('active'));
+  const target = document.getElementById(SCENES[i].id);
+  void target.offsetWidth;
+  target.classList.add('active');
+  counterEl.textContent = arabicNum(i+1)+'/'+arabicNum(SCENES.length);
+  if(state.particlesTimer){clearInterval(state.particlesTimer);state.particlesTimer=null}
+  if(SCENES[i].id === 's5') startParticles();
+  if(SCENES[i].id === 's8') setTimeout(runCounters, 800);
+}
+function next(){ if(state.idx < SCENES.length-1) activate(state.idx+1); else { state.playing=false; updatePlayIcon(); }}
+function prev(){ activate(state.idx-1); }
+function restart(){ activate(0); state.playing=true; updatePlayIcon(); }
+function togglePlay(){
+  state.playing = !state.playing;
+  if(state.playing) state.startedAt = performance.now() - state.elapsedInScene*1000;
+  updatePlayIcon();
+}
+function updatePlayIcon(){
+  iconPlay.innerHTML = state.playing
+    ? '<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>'
+    : '<path d="M8 5v14l11-7z"/>';
+}
+updatePlayIcon();
+
+document.getElementById('btnPrev').onclick = prev;
+document.getElementById('btnNext').onclick = next;
+document.getElementById('btnPlay').onclick = togglePlay;
+document.getElementById('btnRestart').onclick = restart;
+document.addEventListener('keydown', e=>{
+  if(e.key===' '){ e.preventDefault(); togglePlay(); }
+  if(e.key==='ArrowRight') prev();
+  if(e.key==='ArrowLeft') next();
+  if(e.key==='r'||e.key==='R') restart();
+});
+
+function tick(now){
+  if(state.playing){
+    const scene = SCENES[state.idx];
+    state.elapsedInScene = (now - state.startedAt)/1000;
+    progressFill.style.width = Math.min(100,(state.elapsedInScene/scene.dur)*100)+'%';
+    if(state.elapsedInScene >= scene.dur){
+      if(state.idx < SCENES.length-1) activate(state.idx+1);
+      else { state.playing=false; updatePlayIcon(); }
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+function startParticles(){
+  const engine = document.querySelector('#s5 .engine');
+  if(!engine) return;
+  const w = engine.offsetWidth, h = engine.offsetHeight;
+  const cx = w/2, cy = h/2;
+  state.particlesTimer = setInterval(()=>{
+    if(!state.playing) return;
+    emitParticle(engine, w-80, h/2+(Math.random()-.5)*100, cx, cy, '#FB923C');
+    emitParticle(engine, 80, h/2+(Math.random()-.5)*100, cx, cy, '#A855F7');
+  }, 200);
+}
+function emitParticle(container, fromX, fromY, toX, toY, color){
+  const p = document.createElement('div');
+  p.className='particle';
+  p.style.left=fromX+'px';p.style.top=fromY+'px';
+  p.style.color=color;p.style.background=color;
+  container.appendChild(p);
+  const dur = 900 + Math.random()*500;
+  p.animate([
+    {left:fromX+'px', top:fromY+'px', opacity:0},
+    {offset:.1, opacity:1},
+    {left:toX+'px', top:toY+'px', opacity:0}
+  ], {duration:dur, easing:'cubic-bezier(.4,0,.6,1)'});
+  setTimeout(()=>p.remove(), dur);
+}
+function runCounters(){
+  document.querySelectorAll('#s8 [data-count]').forEach(el=>{
+    const target = parseInt(el.dataset.count,10);
+    const duration = 1800;
+    const startTs = performance.now();
+    const step = (t)=>{
+      const pct = Math.min(1, (t-startTs)/duration);
+      const eased = 1 - Math.pow(1-pct, 3);
+      const val = Math.floor(target*eased);
+      el.textContent = val.toLocaleString('en-US');
+      if(pct < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('en-US');
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+activate(0);
+window.state = state;
+window.activate = activate;
+</script>
+</body>
+</html>
